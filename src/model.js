@@ -3,7 +3,8 @@
 // feet at y = 0. The character's right side is at -X.
 import * as THREE from 'three';
 import { composeState } from './faces.js';
-
+// for the Nametags to function ig :D (KI) (i suck too hard to do it myself)
+import { Nametag } from './nametag.js';
 /**
  * The six faces of a Minecraft "box UV" part of size W×H×D texels.
  * su/sv: offset of the face's strip inside the part's texture block.
@@ -195,6 +196,10 @@ export class Avatar {
     g.head.position.set(0, 12, 0);
     this.root.add(g.rightLeg, g.leftLeg, g.torso);
     g.torso.add(g.body, g.rightArm, g.leftArm, g.head);
+    // my Added Code for Nametags
+    this.nametag = new Nametag();
+    this.root.add(this.nametag.sprite);
+    // the End alr :)
     this.meshes = {};
     this.faceCache = new Map();
     this.faceKey = null;
@@ -328,5 +333,8 @@ export class Avatar {
     }
 
     this.setFace({ eyeR: pose.blinkR, eyeL: pose.blinkL, mouth: pose.mouthLevel });
+    // my Nametag addon again
+    this.nametag.update(settings.nametag)
+    // one line AI is cooking today (not Average Individual)
   }
 }

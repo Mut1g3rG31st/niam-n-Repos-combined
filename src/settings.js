@@ -73,6 +73,15 @@ export const DEFAULTS = () => ({
   obs: {
     transparent: true,       // OBS overlay ignores the background and shows only the model
   },
+  // nametag addon (as the name suggests O_-
+  nametag: {
+    enabled: true,
+    text: 'WashingtonFan56',
+    color: '#ffffff',
+    bgOpacity: 0.5,
+    height: 5,               // Abstand über dem Kopf (Minecraft-Pixel)
+    size: 0.2,      	     // Weltgröße pro Text-Pixel
+  }, // the End
   perf: {
     cameraFps: 30,           // requested webcam frame rate: 30 | 60
     cameraRes: '480p',       // 480p | 720p

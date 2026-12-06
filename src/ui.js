@@ -30,6 +30,16 @@ export function buildGui(app) {
   fModel.add(s.model, 'elbowRow', 1, 10, 1).name('Elbow joint row (0 = shoulder)').onChange(rebuild);
   fModel.add(s.model, 'scale', 0.3, 3, 0.01).name('Model scale').onChange(rebuild);
 
+  // ---- Nametag
+  const fTag = gui.addFolder('Nametag');
+  fTag.add(s.nametag, 'enabled').name('Show nametag').onChange(save);
+  fTag.add(s.nametag, 'text').name('Name').onChange(save);
+  fTag.addColor(s.nametag, 'color').name('Text colour').onChange(save);
+  fTag.add(s.nametag, 'bgOpacity', 0, 1, 0.01).name('Background opacity').onChange(save);
+  fTag.add(s.nametag, 'height', -10, 30, 0.5).name('Height above head').onChange(save);
+  fTag.add(s.nametag, 'size', 0.05, 0.8, 0.01).name('Size').onChange(save);
+  fTag.close();
+
   // ---- Faces
   const fFace = gui.addFolder('Expressions (faces)');
   fFace.add({ open: () => app.editor.toggle(true) }, 'open').name('✏️ Open face editor');
